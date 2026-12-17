@@ -1,0 +1,115 @@
+import os
+import time
+import datetime
+
+member_list = []  # لیست
+
+
+def clear():
+    os.system("clear")  # تابع پاک کردن روی گوشی
+
+
+def menu():#تابع منو
+    print("="*50) 
+    print("Member Management System")
+    print("=" * 50)
+    print("""
+    -welcome to menu please select
+    __1.add member to list
+    __2.remove member from list
+    __3.print list
+    __4.about us
+    __5.exit
+    """)
+    print("-"*10)
+    date=datetime.date.today()
+    print(date)
+    print("-"*10)
+    print("=" * 50)
+    select = int(input("please select just one of menu》"))
+    return select
+
+
+while True:
+    select = menu()
+
+    if select == 1:#قسمت اول کد
+        while True:
+            clear()
+            print("Enter name you want to add to list》")
+            append_list = input()
+            print("_"*25)
+            member_list.append(append_list)
+            print("the name was appended to list")
+            print("_"*25)
+            print("do you want to continue? yes/no》")
+            exit_append = input()
+
+            if exit_append == "no":
+                clear()
+                break
+
+    elif select == 2:#قسمت دوم کد
+        while True:
+            clear()
+            remove_name = input("Enter the name you want to remove》")
+
+            if remove_name in member_list:
+                member_list.remove(remove_name)
+                print("_"*25)
+                print("the name was remove from list")
+            else:
+                print("_"*25)
+                print("this name dose not exist in the list")
+            
+            print("_"*25)
+            exit_remove = input("Do you want to continue? yes/no》")
+
+            if exit_remove == "no":
+                clear()
+                break
+
+    elif select == 3:#قسمت سوم کد
+    	while True:
+    		clear()
+    		print_list=int(input("For print list enter 8》"))
+    		if print_list==8:
+    			print("_"*25)
+    			print(member_list)
+    			print("_"*25)
+    		else:
+    			print("_"*25)
+    			print("Please just enter 8》")
+    			print("_"*25)
+    		exit_print=input("Do you want to continue? yes/no》")
+    		if exit_print=="no":
+    			clear()
+    			break
+    
+    
+    
+    
+    
+    elif select==4:#قسمت چهارم کد
+    	while True:
+    		clear()
+    		print("_"*55)
+    		print("""
+    		Hello everyone! I am Mohammad Mehdi Rezaei from Tehran, Iran, and this is my first major project using the Python programming language. Today, as the terminal-based code for this project is being completed, the date is the 25th of Azar, 1405 (Solar Hijri calendar), which corresponds to December 16, 2026. I hope you enjoy this program!
+    		""")
+    		print("_"*55)
+    		exit_about=input("For exit to menu enter 9》")
+    		if  exit_about !="9":
+    			print("Please just enter 9")
+    		else:
+    			clear()
+    			break
+    			
+    			
+    elif select==5:#قسمت پنجم کد
+    			clear()
+    			print("closing the application...")
+    			time.sleep(5)
+    			clear()
+    			break
+    			
